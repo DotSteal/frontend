@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --dot-pink: #E6007A;
+  }
+
+  body {
+    background-color: #0a0a0f;
+    color: #e4e4e7;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a4a #0a0a0f;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-dot-card border border-dot-border rounded-xl p-6 backdrop-blur-sm;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-dot-pink/40 hover:bg-dot-card-hover hover:shadow-lg hover:shadow-dot-pink/5;
+  }
+
+  .btn-primary {
+    @apply bg-dot-pink hover:bg-dot-pink-dark text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-dot-card border border-dot-border hover:border-dot-pink/40 text-zinc-200 font-semibold py-3 px-6 rounded-lg transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .input-field {
+    @apply w-full bg-dot-bg border border-dot-border rounded-lg px-4 py-3 text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-dot-pink/60 focus:ring-1 focus:ring-dot-pink/30 transition-all;
+  }
+
+  .phase-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider;
+  }
+}
